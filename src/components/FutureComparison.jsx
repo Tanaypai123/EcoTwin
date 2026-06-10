@@ -1,3 +1,4 @@
+import React, { memo } from 'react';
 import { formatCurrency, formatNumber, formatTonsCo2 } from '../utils/formatters.js';
 
 /**
@@ -5,7 +6,7 @@ import { formatCurrency, formatNumber, formatTonsCo2 } from '../utils/formatters
  * @param {{ current: { annualFootprint: number, impact: string }, green: { annualFootprint: number, impact: string }, co2Saved: number, treesEquivalent: number, energySavingsKwh: number, costSavings: number, reductionRate: number }} props
  * @returns {import('react').JSX.Element}
  */
-export function FutureComparison({ current, green, co2Saved, treesEquivalent, energySavingsKwh, costSavings, reductionRate }) {
+export const FutureComparison = memo(function FutureComparison({ current, green, co2Saved, treesEquivalent, energySavingsKwh, costSavings, reductionRate }) {
   return (
     <section className="panel comparison" aria-labelledby="future-comparison-title">
       <div className="panel__header">
@@ -36,4 +37,4 @@ export function FutureComparison({ current, green, co2Saved, treesEquivalent, en
       </div>
     </section>
   );
-}
+});

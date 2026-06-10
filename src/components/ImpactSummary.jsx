@@ -1,3 +1,4 @@
+import React, { memo } from 'react';
 import { MetricCard } from './MetricCard.jsx';
 import { formatNumber } from '../utils/formatters.js';
 
@@ -6,7 +7,7 @@ import { formatNumber } from '../utils/formatters.js';
  * @param {{ monthlyFootprint: number, annualFootprint: number, impact: string, breakdown: Array<{ label: string, value: number }> }} props
  * @returns {import('react').JSX.Element}
  */
-export function ImpactSummary({ monthlyFootprint, annualFootprint, impact, breakdown }) {
+export const ImpactSummary = memo(function ImpactSummary({ monthlyFootprint, annualFootprint, impact, breakdown }) {
   return (
     <section className="panel summary" aria-labelledby="impact-summary-title">
       <div className="panel__header">
@@ -30,4 +31,4 @@ export function ImpactSummary({ monthlyFootprint, annualFootprint, impact, break
       </div>
     </section>
   );
-}
+});

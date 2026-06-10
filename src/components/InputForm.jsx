@@ -1,3 +1,4 @@
+import React, { memo, useCallback } from 'react';
 import { CarbonFormField } from './CarbonFormField.jsx';
 
 const DIET_OPTIONS = [
@@ -24,10 +25,11 @@ const fields = [
 
 /**
  * Renders the carbon profile input form.
- * @param {{ input: Record<string, unknown>, errors: Record<string, string>, onChange: (name: string, value: string) => void, onReset: () => void }} props
- * @returns {import('react').JSX.Element}
  */
-export function InputForm({ input, errors, onChange, onReset }) {
+export const InputForm = memo(function InputForm({ input, errors, onChange, onReset }) {
+  const handleReset = useCallback(() => onReset(), [onReset]);
+  const handleChange = useCallback((name, value) => onChange(name, value), [onChange]);
+
   return (
     <form className="panel form" aria-labelledby="profile-form-title">
       <div className="panel__header">
@@ -40,10 +42,11 @@ export function InputForm({ input, errors, onChange, onReset }) {
           <CarbonFormField
             key={field.name}
             id={field.name}
+            name={field.name}
             label={field.label}
             type={field.type ?? 'number'}
             value={String(input[field.name] ?? '')}
-            onChange={(value) => onChange(field.name, value)}
+            onChange={handleChange}
             error={errors[field.name] ?? ''}
             min={field.min}
             max={field.max}
@@ -55,8 +58,8 @@ export function InputForm({ input, errors, onChange, onReset }) {
       </div>
 
       <div className="form__actions">
-        <button className="button button--secondary" type="button" onClick={onReset}>Reset defaults</button>
+        <button className="button button--secondary" type="button" onClick={handleReset}>Reset defaults</button>
       </div>
     </form>
   );
-}
+});

@@ -96,4 +96,40 @@ src/
 - Support more granular travel modes and emission factors by region
 - Add exports for a downloadable sustainability report
 - Add trend tracking across multiple sessions while keeping data local
+
+## Architecture Overview
+
+- UI: React components under `src/components/` (memoized where appropriate).
+- Logic: Pure services under `src/services/` (deterministic, testable functions).
+- Hooks: `src/hooks/useCarbonTwin.js` orchestrates validation, storage, and derived state.
+- State: Local React state + `localStorage` (privacy-first, no backend).
+
+## Project Structure
+
+See the top-level `src/` layout for components, pages, services, utils, and tests.
+
+## Performance Optimizations
+
+- Stable hooks: `useCarbonTwin` returns memoized results and stable callbacks.
+- Memoized presentational components to reduce re-renders.
+- Avoided inline handler creation in lists to enable component memoization.
+- Reused computed results for projections where possible.
+
+## Code Quality Decisions
+
+- Small, focused components with clear `onChange(name, value)` contract for forms.
+- JSDoc on service functions for maintainability and test clarity.
+- Deterministic pure functions in `src/services/` to facilitate easy unit testing.
+
+## Security Notes
+
+See SECURITY.md for the privacy-first design and defensive coding practices.
+
+## Accessibility Notes
+
+See ACCESSIBILITY.md for accessibility decisions and verification points.
+
+## Testing Strategy
+
+Unit tests cover all service functions and validation logic. Render tests verify the accessible form controls and primary UI elements.
 # EcoTwin

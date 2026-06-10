@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
 import { defaultInput } from '../data/defaultInput.js';
 import { loadStoredInput, saveStoredInput } from '../services/storageService.js';
 import { calculateCarbonResult } from '../services/carbonCalculator.js';
@@ -29,26 +29,32 @@ export function useCarbonTwin() {
    * @param {string | number} value
    * @returns {void}
    */
-  function updateField(name, value) {
-    setInput((current) => ({ ...current, [name]: value }));
-  }
+  const updateField = useCallback((name, value) => {
+    setInput((current) => {
+      if (current[name] === value) return current;
+      return { ...current, [name]: value };
+    });
+  }, []);
 
   /**
    * Restores the default carbon profile.
    * @returns {void}
    */
-  function resetInput() {
+  const resetInput = useCallback(() => {
     setInput({ ...defaultInput });
-  }
+  }, []);
 
-  return {
-    input,
-    errors: validation.errors,
-    validatedInput: validation.values,
-    carbonResult,
-    recommendations,
-    projections,
-    updateField,
-    resetInput
-  };
+  return useMemo(
+    () => ({
+      input,
+      errors: validation.errors,
+      validatedInput: validation.values,
+      carbonResult,
+      recommendations,
+      projections,
+      updateField,
+      resetInput
+    }),
+    [input, validation.errors, validation.values, carbonResult, recommendations, projections, updateField, resetInput]
+  );
 }

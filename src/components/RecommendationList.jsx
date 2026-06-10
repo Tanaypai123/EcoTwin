@@ -3,7 +3,9 @@
  * @param {{ recommendations: Array<{ id: string, title: string, description: string, savingsRate: number }> }} props
  * @returns {import('react').JSX.Element}
  */
-export function RecommendationList({ recommendations }) {
+import React, { memo } from 'react';
+
+export const RecommendationList = memo(function RecommendationList({ recommendations }) {
   return (
     <section className="panel" aria-labelledby="recommendations-title">
       <div className="panel__header">
@@ -24,4 +26,4 @@ export function RecommendationList({ recommendations }) {
       </ul>
     </section>
   );
-}
+});
