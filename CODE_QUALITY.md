@@ -1,36 +1,39 @@
 # CODE_QUALITY.md
 
-This file summarizes the code quality refactors made to EcoTwin AI and why they improve maintainability.
+## Engineering Standards
 
-1. Smaller focused components
-   - Extracted and ensured `CarbonFormField` is a focused, reusable field component.
-   - `InputForm` delegates rendering to `CarbonFormField` and manages stable handlers.
-   - Benefit: easier to reason about and test each UI unit.
+EcoTwin AI is structured to keep behavior deterministic and maintenance risk low.
 
-2. Stable contracts and clear handlers
-   - Standardized the `onChange(name, value)` handler contract across form fields.
-   - Benefit: consistent API for form wiring and less accidental complexity.
+- Keep business logic in pure functions.
+- Keep components focused on rendering and composition.
+- Prefer descriptive names that reflect domain intent.
+- Use shared constants for repeated thresholds and limits.
+- Document exported functions, hooks, and utilities with JSDoc.
 
-3. Improved naming and consistent files
-   - Clear, consistent names like `carbonResult`, `recommendations`, `projectFutures`.
-   - Benefit: reduces cognitive load when navigating service functions.
+## Maintainability Decisions
 
-4. Removed dead or duplicated code
-   - Removed inline handler duplication and redundant calculations.
-   - Centralized common utilities and factors in `src/constants` and `src/utils`.
+- `useCarbonTwin` centralizes validation, persistence, and derived projection state.
+- `CarbonFormField` and `InputForm` share a stable `onChange(name, value)` contract.
+- `MetricCard`, `ImpactSummary`, `FutureComparison`, and `RecommendationList` remain reusable presentation units.
+- `src/services/` contains pure deterministic logic so calculations stay easy to test and reason about.
 
-5. Documentation and JSDoc
-   - Preserved concise JSDoc on key functions (calculators, projections, validators) to clarify intent and types.
-   - Added `PERFORMANCE.md` and `CODE_QUALITY.md` to document these changes.
+## Documentation Practices
 
-6. Testing preserved
-   - No changes to core calculation logic or test assertions.
-   - Tests continue to validate behavior and edge cases.
+- `ARCHITECTURE.md` describes the component hierarchy and data flow.
+- `README.md` captures usage, architecture, performance, and maintainability notes.
+- This file documents code-quality rules and the rationale behind recent refactors.
 
-7. File organization
-   - Kept the existing `src/` structure and improved component modularity without moving files to avoid test or path breakage.
+## Safe Refactoring Rules
 
-Developer guidance
-- Keep pure functions in `src/services/` and UI in `src/components/`.
-- Prefer immutability and single-responsibility functions.
-- Use JSDoc for exported functions in `services` for clearer testability and maintainability.
+- Do not alter calculations, outputs, UI text, accessibility behavior, or security behavior when making documentation-only changes.
+- Do not introduce duplicate business logic or inline handling that reduces readability.
+- Prefer small, reviewable updates that keep the source tree easy to navigate.
+
+## Review Checklist
+
+Before merging future maintainability changes, confirm:
+
+1. The public behavior is unchanged.
+2. The change adds clarity without adding new dependencies.
+3. Exported functions remain documented.
+4. The refactor keeps the code path easy to understand.

@@ -3,6 +3,7 @@ import { RECOMMENDATION_LIMIT } from '../constants/appConfig.js';
 
 /**
  * Builds a recommendation entry.
+ * Keeps recommendation construction in one place so the main generator remains easy to scan.
  * @param {string} id
  * @param {string} title
  * @param {string} description

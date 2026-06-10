@@ -2,6 +2,7 @@ import { Component } from 'react';
 
 /**
  * Gracefully handles rendering errors without exposing implementation details.
+ * Prevents the app shell from crashing while preserving a minimal recovery path.
  */
 export class ErrorBoundary extends Component {
   constructor(props) {

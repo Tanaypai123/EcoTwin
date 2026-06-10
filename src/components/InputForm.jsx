@@ -25,6 +25,7 @@ const fields = [
 
 /**
  * Renders the carbon profile input form.
+ * Delegates each field to `CarbonFormField` and forwards updates through a stable `onChange(name, value)` contract.
  */
 export const InputForm = memo(function InputForm({ input, errors, onChange, onReset }) {
   const handleReset = useCallback(() => onReset(), [onReset]);

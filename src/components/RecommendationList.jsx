@@ -1,5 +1,6 @@
 /**
  * Displays personalized sustainability recommendations.
+ * Renders a prioritized list of actionable suggestions derived from the validated lifestyle profile.
  * @param {{ recommendations: Array<{ id: string, title: string, description: string, savingsRate: number }> }} props
  * @returns {import('react').JSX.Element}
  */

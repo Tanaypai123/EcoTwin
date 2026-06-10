@@ -3,6 +3,7 @@ import { formatCurrency, formatNumber, formatTonsCo2 } from '../utils/formatters
 
 /**
  * Renders the current and sustainable future projection panels.
+ * Shows the one-year baseline and reduced-carbon future side by side using the same derived projection data.
  * @param {{ current: { annualFootprint: number, impact: string }, green: { annualFootprint: number, impact: string }, co2Saved: number, treesEquivalent: number, energySavingsKwh: number, costSavings: number, reductionRate: number }} props
  * @returns {import('react').JSX.Element}
  */

@@ -6,6 +6,7 @@ import { useCarbonTwin } from '../hooks/useCarbonTwin.js';
 
 /**
  * Home page for the EcoTwin AI experience.
+ * Composes the form, footprint summary, future comparison, and recommendation panels from the carbon twin hook state.
  * @returns {import('react').JSX.Element}
  */
 export function HomePage() {

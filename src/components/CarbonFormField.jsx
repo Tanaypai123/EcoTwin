@@ -1,6 +1,7 @@
 /**
  * Renders a labeled form control with validation feedback.
- * @param {{ id: string, label: string, type?: string, value: string | number, onChange: (value: string) => void, error?: string, min?: number, max?: number, step?: string, helperText?: string, options?: Array<{ label: string, value: string }> }} props
+ * The `onChange` callback receives the field name and next value so the parent form can stay controlled with a stable handler.
+ * @param {{ id: string, name?: string, label: string, type?: string, value: string | number, onChange: (name: string, value: string) => void, error?: string, min?: number, max?: number, step?: string, helperText?: string, options?: Array<{ label: string, value: string }> }} props
  * @returns {import('react').JSX.Element}
  */
 import React, { memo, useCallback } from 'react';

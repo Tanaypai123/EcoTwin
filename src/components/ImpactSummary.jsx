@@ -4,6 +4,7 @@ import { formatNumber } from '../utils/formatters.js';
 
 /**
  * Renders the top-line footprint summary.
+ * Groups the monthly total, annual total, impact label, and category breakdown into one accessible panel.
  * @param {{ monthlyFootprint: number, annualFootprint: number, impact: string, breakdown: Array<{ label: string, value: number }> }} props
  * @returns {import('react').JSX.Element}
  */

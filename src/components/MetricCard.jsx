@@ -1,10 +1,10 @@
+import React, { memo } from 'react';
+
 /**
- * Displays a single metric in a consistent visual container.
+ * Renders a compact metric tile for summary data.
  * @param {{ label: string, value: string, detail?: string, tone?: 'default' | 'positive' | 'warning' }} props
  * @returns {import('react').JSX.Element}
  */
-import React, { memo } from 'react';
-
 export const MetricCard = memo(function MetricCard({ label, value, detail = '', tone = 'default' }) {
   return (
     <article className={`metric-card metric-card--${tone}`}>
