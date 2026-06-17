@@ -138,3 +138,4 @@ Unit tests cover all service functions and validation logic. Render tests verify
 - The app separates presentation, orchestration, and pure business logic.
 - Shared constants keep the calculation model consistent and easy to update.
 - Stable handlers and memoized components keep the code path predictable for future refactors.
+# EcoTwins
